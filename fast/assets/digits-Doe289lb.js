@@ -1,0 +1,1 @@
+function e(e){return String(e).replace(/[٠-٩]/g,e=>String(e.charCodeAt(0)-1632)).replace(/[۰-۹]/g,e=>String(e.charCodeAt(0)-1776))}function t(t){let[n,...r]=e(t).replace(/[\u066B,\u060C]/g,`.`).replace(/[^0-9.]/g,``).split(`.`);return r.length?`${n||`0`}.${r.join(``)}`:n}export{t as n,e as t};
