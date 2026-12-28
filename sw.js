@@ -1,6 +1,6 @@
 // The background helper: shows a notification with sound when a message arrives, even with the app closed,
 // keeps the number on the app icon, and opens the right screen when the notification is tapped.
-// Version: 2026-12-13 launch-v8 (shell v11: light native popups)
+// Version: 2026-12-28 (shell v14: the root page opens fast/, which has its own helper)
 'use strict';
 
 self.addEventListener('install', function () {
@@ -10,7 +10,7 @@ self.addEventListener('install', function () {
 // The page shell (index/exited/scan html) is kept in a cache so a launch from the icon answers at once,
 // even on a slow or dead network. Other caches go (a stale page was the stuck screen); the app's address
 // for renewing push (uo-config) stays.
-var SHELL = 'uo-shell-v13';
+var SHELL = 'uo-shell-v14';
 var SHELL_FILES = ['index.html', 'exited.html', 'scan.html'];
 var NET_WAIT = 3500; // no cached copy: wait this long for the network, then show the short message
 
@@ -27,7 +27,7 @@ self.addEventListener('install', function (event) {
 self.addEventListener('activate', function (event) {
   event.waitUntil(Promise.all([
     self.clients.claim(),
-    caches.keys().then(function (keys) { return Promise.all(keys.filter(function (k) { return k !== 'uo-config' && k !== SHELL; }).map(function (k) { return caches.delete(k); })); }),
+    caches.keys().then(function (keys) { return Promise.all(keys.filter(function (k) { return k !== 'uo-config' && k !== SHELL && k.indexOf('uo-fast-') !== 0; }).map(function (k) { return caches.delete(k); })); }),
     self.registration.navigationPreload ? self.registration.navigationPreload.disable().catch(function () {}) : null
   ]));
 });
@@ -61,6 +61,7 @@ self.addEventListener('fetch', function (event) {
   if (url.indexOf('script.google.com') >= 0) return; // let browser handle
   if (event.request.mode !== 'navigate') return;
   if (url.indexOf(self.registration.scope) !== 0) return;
+  if (url.indexOf(self.registration.scope + 'fast/') === 0) return; // fast/ keeps its own files
   var key = shellKey(url);
   event.respondWith(
     caches.open(SHELL).then(function (c) { return c.match(key); }).catch(function () { return null; }).then(function (cached) {
