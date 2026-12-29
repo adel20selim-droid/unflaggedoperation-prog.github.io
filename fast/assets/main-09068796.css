@@ -10,3 +10,13 @@
 .phone-view .home-tile{height:100%;min-height:0;justify-content:center}
 .phone-view .home-tile-icon{flex:0 1 auto;min-height:28px}
 .phone-view .home-tile-text{flex:0 0 auto}
+
+/* Home tiles smaller so all 8 show complete (Adel 29/12): last row was cut
+   under the bottom nav. Rows share the available height exactly. */
+.phone-view .app-main:has(>.manager-home),.phone-view .app-main:has(>.staff-home){height:calc(100dvh - var(--app-top-h,72px));padding-top:2px;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+.phone-view .manager-home>.dash-banner,.phone-view .staff-home>.dash-banner{margin-top:6px}
+.phone-view .home-tiles-grid{grid-auto-rows:minmax(0,1fr);gap:10px 12px;padding:10px 12px 12px;overflow:hidden}
+.phone-view .home-tile{min-height:0;height:100%;gap:4px;padding:8px;border-radius:24px;box-shadow:0 6px 0 var(--edge),0 14px 20px #7e4c2b29,inset 0 3px 4px #fff,inset 0 -8px 14px #a05f3212}
+.phone-view .home-tiles-grid .home-tile .home-tile-icon.home-tile-icon{width:76px;height:clamp(34px,6.5dvh,48px);flex:0 1 auto;min-height:0;margin-bottom:2px}
+.phone-view .home-tile-label{font-size:15px;line-height:1.25}
+.phone-view .home-tile-helper{font-size:11.5px;line-height:1.25;margin-top:1px}
