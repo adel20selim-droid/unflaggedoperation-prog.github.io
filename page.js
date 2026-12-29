@@ -317,7 +317,7 @@
       if (!target || typeof target.tab !== 'string' || target.tab.length > 40) return null;
       var ref = typeof target.ref === 'string' ? target.ref.slice(0, 40) : '';
       var code = typeof target.code === 'string' ? target.code.replace(/[^0-9]/g, '').slice(0, 8) : '';
-      return { tab: target.tab, recordType: String(target.recordType || '').slice(0, 40), recordId: String(target.recordId || '').slice(0, 80), date: /^\d{4}-\d{2}-\d{2}$/.test(String(target.date || '')) ? String(target.date) : '', ref: ref, code: code };
+      return { tab: target.tab, recordType: String(target.recordType || '').slice(0, 40), recordId: String(target.recordId || '').slice(0, 80), date: /^\d{4}-\d{2}-\d{2}$/.test(String(target.date || '')) ? String(target.date) : '', ref: ref, code: code, chat: typeof target.chat === 'boolean' ? target.chat : undefined };
     } catch (e) {
       return null;
     }
