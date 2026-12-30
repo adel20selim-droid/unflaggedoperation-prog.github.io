@@ -1,0 +1,1 @@
+import{a as e,l as t}from"./calculations-BKd84ovt.js";var n=[`piece`,`kg`,`liter`,`g`,`ml`];function r(r){return n.filter(n=>t(n,r)||e(1,n,r)!==null)}function i(n){let r=Number(n.cartonSize);if(!Number.isFinite(r)||r<=0)return null;let i=String(n.unitOfMeasure||`piece`),a=String(n.cartonUnit||i);return t(a,i)?r:e(r,a,i)}export{r as n,i as t};
