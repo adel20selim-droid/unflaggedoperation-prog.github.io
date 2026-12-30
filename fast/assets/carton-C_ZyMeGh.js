@@ -1,0 +1,1 @@
+import{Pt as e,jt as t}from"./app-g5HMtjuE.js";var n=[`piece`,`kg`,`liter`,`g`,`ml`];function r(n){let r=Number(n.cartonSize);if(!Number.isFinite(r)||r<=0)return null;let i=String(n.unitOfMeasure||`piece`),a=String(n.cartonUnit||i);return e(a,i)?r:t(r,a,i)}export{r as n,n as t};
