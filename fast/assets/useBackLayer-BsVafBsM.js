@@ -1,1 +1,1 @@
-import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{n as t}from"./jsx-runtime-C3cWAN_r.js";import{bt as n}from"./app-Db4zrV5i.js";var r=e(t(),1);function i(e,t){let i=(0,r.useRef)(t);i.current=t,(0,r.useEffect)(()=>{if(e)return n(()=>(i.current(),!0))},[e])}export{i as t};
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{n as t}from"./jsx-runtime-C3cWAN_r.js";import{bt as n}from"./app-updatebanner1.js";var r=e(t(),1);function i(e,t){let i=(0,r.useRef)(t);i.current=t,(0,r.useEffect)(()=>{if(e)return n(()=>(i.current(),!0))},[e])}export{i as t};
