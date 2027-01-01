@@ -1,0 +1,17 @@
+{
+  "name": "Unflagged Operation — Coffee Shop System",
+  "short_name": "Unflagged Op",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1C1917",
+  "theme_color": "#3a2312",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
