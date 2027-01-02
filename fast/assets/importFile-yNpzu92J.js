@@ -1,4 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/browser-BZ2GMBKG.js","assets/browser-DBhiw48S.js"])))=>i.map(i=>d[i]);
-import{t as e}from"./preload-helper-BLdHbfdN.js";var t=e=>`"${(e==null?``:String(e)).replace(/[\t\r\n]+/g,` `).replace(/"/g,`""`)}"`;async function n(n){if(/\.xlsx$/i.test(n.name)){let{readSheet:r}=await e(async()=>{let{readSheet:e}=await import(`./browser-BZ2GMBKG.js`);return{readSheet:e}},__vite__mapDeps([0,1]));return(await r(n)).map(e=>e.map(t).join(`	`)).join(`
-`)}let r=await n.arrayBuffer();try{return new TextDecoder(`utf-8`,{fatal:!0}).decode(r)}catch{return new TextDecoder(`windows-1256`).decode(r)}}async function r(r){if(!/\.xlsx$/i.test(r.name))return{1:await n(r)};let i=(await e(async()=>{let{default:e}=await import(`./browser-BZ2GMBKG.js`);return{default:e}},__vite__mapDeps([0,1]))).default,a=await i(r),o={};for(let{sheet:e,data:n}of a)o[e]=n.map(e=>e.map(t).join(`	`)).join(`
-`);return o}export{r as n,n as t};
